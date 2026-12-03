@@ -70,7 +70,7 @@ Both request types share server validation, byte/time limits, durable duplicate 
 
 `npm run build` checks all generated public routes and local references, unique canonical URLs, sitemap, page headings, JSON-LD, image dimensions/alt text and asset exclusions. To install the optional test tools, use `npm install` and `npx playwright install chromium`, then run `npm test` while the preview server is running. Existing installations can be passed with `PLAYWRIGHT_MODULE` and `AXE_MODULE`; `EVIDENCE_DIR` controls where results/screenshots are saved. No real submissions are sent.
 
-Preserve existing `/command/` and production route overlays such as `/api/*`, `/GoodNotes*` and `/seo*`. The rebuild does not alter or verify those separate Workers.
+Preserve the production route overlays such as `/api/*`, `/hq*`, `/GoodNotes*` and `/seo*`. The old `/command/` app was retired in December 2026: every `/command` address now redirects to CDL HQ at `/hq/` (see `_redirects`). The rebuild does not alter or verify those separate Workers.
 
 ## Blog
 
