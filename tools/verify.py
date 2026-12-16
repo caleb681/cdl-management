@@ -28,7 +28,7 @@ class Page(HTMLParser):
   if tag=='script' and self.in_json:self.json.append(json.loads(self.buffer));self.in_json=False
 
 def verify():
- pages={p:Page(p.read_text()) for p in ROOT.rglob('index.html') if not any(x in p.parts for x in ['source','command','functions','node_modules','.git'])}
+ pages={p:Page(p.read_text()) for p in ROOT.rglob('index.html') if not any(x in p.parts for x in ['source','functions','node_modules','.git'])}
  errors=[];references=0;canon=[]
  for file,page in pages.items():
   relative=file.relative_to(ROOT);route='/' if relative==Path('index.html') else '/'+str(relative.parent)+'/'
