@@ -126,66 +126,18 @@ def year_grid():
         for d in range(n):
             hit = ' class="hit"' if d == [3,16,9,24,12,5,20,8,27,14,2,18][m] else ''
             out.append(f'<rect{hit} x="{cx + (d % 7) * 21}" y="{cy + (d // 7) * 27}" width="17" height="22" rx="2"/>')
-    return ('<figure class="yearbox" data-year><figcaption>What another agency’s 12-month contract bought</figcaption>'
+    return ('<figure class="yearbox"><figcaption>What another agency’s 12-month contract bought</figcaption>'
             f'<svg class="year" viewBox="0 0 1017 292" role="img" aria-label="A calendar of 365 days. Only 12 are filled in, one small edit a month.">{"".join(out)}</svg>'
-            '<p>Day <b data-day>365</b>. Edits made: <b data-edits>12</b>.</p></figure>')
+            '<p><b>365</b> days. <b>12</b> edits.</p></figure>')
 
 def floor():
-    """A floor that goes in as you read the five steps. Without scripts it is simply a finished floor."""
-    import random
-    r = random.Random(11); out = []; i = 0
-    for row in range(9):
-        x = -r.randint(0, 24)
-        while x < 100:
-            w = r.randint(34, 58)
-            out.append(f'<i style="--i:{i};left:{x}%;width:{w}%;top:calc({row}*100%/9);background-position:{-r.randint(0,900)}px {r.randint(0,5)*20}%"></i>')
-            x += w; i += 1
-    under = ('<svg class="under" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><g stroke="#8d7a5a" stroke-width="2"><path d="M0 100H400M0 200H400M130 0V100M270 100V200M90 200V300M330 200V300"/></g>'
-             '<g class="cracks" fill="none" stroke="#3d3527" stroke-width="3.5" stroke-linejoin="round"><path d="M46 46l26 14 8 20 30 6 14 18"/><path d="M236 128l18 22 30 2 12 24"/><path d="M150 236l30-10 22 16 34-6"/></g>'
-             '<g class="patches" fill="#e9e6df" stroke="#c9c3b6" stroke-width="2"><path d="M34 34q40-14 82 14t14 66q-52 18-84-12t-12-68z"/><path d="M222 112q50-12 82 22t0 58q-46 14-76-16t-6-64z"/><path d="M136 214q60-16 104 4t-2 42q-60 14-98-2t-4-44z"/></g>'
-             '<path class="chalk" pathLength="1" d="M-10 150H410" stroke="#a8360b" stroke-width="5" fill="none"/></svg>')
-    over = ('<svg class="over" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><polygon class="sun" points="70,-10 210,-10 330,310 150,310" fill="#fff6dc" opacity=".34"/>'
-            '<g class="level"><rect x="70" y="132" width="260" height="38" rx="5" fill="#a8360b"/><rect x="78" y="138" width="244" height="5" fill="#ed773a"/><rect x="164" y="141" width="72" height="22" rx="11" fill="#f6e7a8" stroke="#211f1b" stroke-width="2"/><path d="M188 141v22M212 141v22" stroke="#211f1b" stroke-width="2"/><ellipse class="bubble" cx="200" cy="152" rx="9" ry="7" fill="#fffdf9" stroke="#211f1b"/></g></svg>')
-    return f'<div class="floor" data-floor aria-hidden="true">{under}{"".join(out)}{over}<p class="cap"><b>5 of 5</b> <span>Walk it with you</span></p></div>'
+    """A short film of a floor going in. It plays once, when it is on the screen. The page starts with the finished
+    floor, so nothing is missing without scripts, with reduced motion or if the film can't load."""
+    return ('<figure class="film"><img data-film="/assets/scene/floor-install.webp" data-start="/assets/scene/floor-start.webp" src="/assets/scene/floor-done.webp" width="800" height="600" '
+            'alt="Illustration of a wood floor being installed, row by row, from bare subfloor to a finished room"></figure>')
 
 def score_bar():
     return ('<div class="scale" role="img" aria-label="21.4 percent of stores scored under 50, 68.6 percent scored 50 to 89, 10 percent scored 90 or better">'
             '<i style="width:21.4%">21.4%<small>Poor, under 50</small></i><i style="width:68.6%">68.6%<small>Needs work, 50 to 89</small></i><i style="width:10%">10%<small>Good, 90+</small></i></div>')
 
-def barbell():
-    plates = [(300, 150, '#a8360b', 'Site'), (346, 132, '#f6bc97', 'Search'), (388, 112, '#ed773a', 'Ads'), (426, 90, '#f7f3ec', 'Follow-up')]
-    g = ''
-    for n, (x, h, c, t) in enumerate(plates):
-        ink = '#fffdf9' if c == '#a8360b' else '#211f1b'
-        for side in (1, -1):
-            px = x if side == 1 else 520 - x - 34
-            g += f'<g style="--n:{n};--from:{140*side}px"><rect x="{px}" y="{180-h}" width="34" height="{h*2}" rx="6" fill="{c}"/>' + (f'<text transform="translate({px+23} 180) rotate(-90)" text-anchor="middle" font-size="19" font-weight="800" fill="{ink}">{t}</text>' if h > 85 else '') + '</g>'
-    return ('<svg viewBox="0 0 520 360" role="img" aria-label="A barbell loaded with four plates: site, search, ads and follow-up">'
-            '<rect x="6" y="173" width="508" height="14" rx="7" fill="#cfc8ba"/><rect x="286" y="160" width="12" height="40" rx="3" fill="#8b8b7c"/><rect x="222" y="160" width="12" height="40" rx="3" fill="#8b8b7c"/>'
-            f'<g class="plates">{g}</g></svg>')
-
-def moisture():
-    rows = [[12,11,12,13,12,11],[16,18,19,17,16,15],[31,38,42,40,34,28],[58,71,78,74,66,52],[82,91,96,94,88,79]]
-    s = ''; n = 0
-    for y, row in enumerate(rows):
-        for x, v in enumerate(row):
-            c = '#fffdf9' if v < 20 else '#f6bc97' if v < 45 else '#ed773a' if v < 75 else '#a8360b'; ink = '#fffdf9' if v >= 75 else '#211f1b'
-            s += f'<circle style="--n:{n}" cx="{44+x*84}" cy="{44+y*84}" r="34" fill="{c}" stroke="#211f1b" stroke-opacity=".25"/><text x="{44+x*84}" y="{51+y*84}" text-anchor="middle" font-size="22" font-weight="700" fill="{ink}">{v}</text>'; n += 1
-    return f'<svg class="dots" viewBox="0 0 510 460" role="img" aria-label="Sample moisture map: dry readings at the top of the wall, wet readings at the bottom">{s}<text x="4" y="455" font-size="17" fill="#211f1b">Sample wall moisture map, percent</text></svg>'
-
-def elevation():
-    """A house drawn in chalk line, with the addition going on in dashes."""
-    p = []; n = 0
-    def add(tag, dash=False, **a):
-        nonlocal n
-        p.append((f'<{tag} class="new" style="--n:{n}" ' if dash else f'<{tag} pathLength="1" style="--n:{n}" ') + ' '.join(f'{k.replace("_","-")}="{v}"' for k, v in a.items()) + '/>'); n += 1
-    add('line', x1=0, y1=320, x2=520, y2=320); add('rect', x=40, y=170, width=270, height=150); add('polyline', points='18,172 175,60 332,172')
-    add('rect', x=66, y=205, width=60, height=54); add('line', x1=96, y1=205, x2=96, y2=259); add('rect', x=150, y=222, width=50, height=98); add('rect', x=226, y=205, width=60, height=54); add('line', x1=256, y1=205, x2=256, y2=259)
-    add('rect', x=152, y=112, width=46, height=38); add('polyline', points='232,100 232,62 258,62 258,118')
-    add('rect', dash=True, x=310, y=196, width=168, height=124); add('polyline', dash=True, points='296,196 394,130 494,196'); add('rect', dash=True, x=338, y=228, width=112, height=92); add('line', dash=True, x1=394, y1=228, x2=394, y2=320)
-    add('line', x1=310, y1=350, x2=478, y2=350); add('line', x1=310, y1=341, x2=310, y2=359); add('line', x1=478, y1=341, x2=478, y2=359)
-    return ('<svg class="draw" viewBox="0 0 520 400" role="img" aria-label="A house drawn in chalk line, with an addition going on the side"><g fill="none" stroke="#a8360b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">'
-            + ''.join(p) + '</g><text x="394" y="386" text-anchor="middle" font-size="22" font-weight="800" fill="#7d2606">Your next job</text></svg>')
-
 VISUALS = {'year': year_grid, 'floor': floor, 'scores': score_bar}
-SIGNS = {'fitness': barbell, 'restoration': moisture, 'construction': elevation}

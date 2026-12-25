@@ -19,20 +19,20 @@ PHONE, TEL = '(217) 217-1705', 'tel:+12172171705'
 E = html.escape
 
 TRADES = {
-    'flooring': dict(name='Flooring', hub='/flooring/', who='flooring store', place='Store name', site='yourstore.com', board='Stores and commercial dealers',
+    'flooring': dict(pic='Illustration of a room with a wood floor half installed and sample boards along the wall', name='Flooring', hub='/flooring/', who='flooring store', place='Store name', site='yourstore.com', board='Independent flooring stores',
         nav=[('/services/local-seo/', 'SEO'), ('/services/websites/', 'Websites'), ('/services/paid-ads/', 'Ads'), ('/services/ai-search/', 'AI search'), ('/pricing/', 'Pricing'), ('/blog/marketing-for-flooring-stores/', 'Marketing guide'), ('/blog/', 'All guides')],
         goals=['More people in the showroom', 'Higher on Google', 'A better website', 'Better ads', 'Leaving another company']),
-    'fitness': dict(name='Fitness', hub='/fitness/', who='gym', place='Gym or studio name', site='yourgym.com', board='Independent gyms and studios',
-        nav=[('/fitness/seo/', 'SEO'), ('/fitness/websites/', 'Websites'), ('/fitness/ads/', 'Ads'), ('/fitness/guides/gym-marketing-cost/', 'What it costs'), ('/fitness/guides/24-hour-gym-marketing/', '24 hour gyms'), ('/fitness/guides/small-town-gym-marketing/', 'Small town gyms')],
+    'fitness': dict(pic='Illustration of a squat rack with a loaded barbell and a bench', name='Fitness', hub='/fitness/', who='gym', place='Gym or studio name', site='yourgym.com', board='Independent gyms and studios',
+        nav=[('/fitness/what-you-get/', 'What you get'), ('/fitness/seo/', 'SEO'), ('/fitness/google-business-profile/', 'Google listing'), ('/fitness/websites/', 'Websites'), ('/fitness/ads/', 'Ads'), ('/fitness/ai-search/', 'AI search'), ('/fitness/guides/gym-marketing/', 'Marketing guide'), ('/fitness/guides/gym-lead-follow-up/', 'Lead follow-up'), ('/fitness/guides/keep-gym-members/', 'Keeping members'), ('/fitness/guides/gym-marketing-cost/', 'What it costs'), ('/fitness/guides/24-hour-gym-marketing/', '24 hour gyms'), ('/fitness/guides/small-town-gym-marketing/', 'Small town gyms')],
         goals=['More members', 'Higher on Google', 'A better website', 'Better ads', 'Leaving another company']),
-    'assisted-living': dict(name='Assisted living', hub='/assisted-living/', who='home', place='Home or community name', site='yourhome.com', board='Independent homes and memory care',
-        nav=[('/blog/senior-living-website-design/', 'Website design'), ('/assisted-living/seo/', 'SEO'), ('/assisted-living/ads/', 'Ads'), ('/assisted-living/referral-fees/', 'Referral fees'), ('/blog/senior-living-marketing/', 'Marketing guide'), ('/blog/assisted-living-website-study/', 'Our 255-site study')],
+    'assisted-living': dict(pic='Illustration of a sunny sitting room with two armchairs, a lamp and a handrail', name='Assisted living', hub='/assisted-living/', who='home', place='Home or community name', site='yourhome.com', board='Independent homes and memory care',
+        nav=[('/assisted-living/what-you-get/', 'What you get'), ('/assisted-living/seo/', 'SEO'), ('/assisted-living/google-business-profile/', 'Google listing'), ('/blog/senior-living-website-design/', 'Websites'), ('/assisted-living/ads/', 'Ads'), ('/assisted-living/ai-search/', 'AI search'), ('/assisted-living/memory-care-marketing/', 'Memory care'), ('/blog/senior-living-marketing/', 'Marketing guide'), ('/assisted-living/guides/tours-and-follow-up/', 'Tours and follow-up'), ('/assisted-living/guides/hospital-and-community-referrals/', 'Local referrals'), ('/assisted-living/referral-fees/', 'Referral fees'), ('/blog/assisted-living-website-study/', 'Our 255-site study')],
         goals=['More tours and move-ins', 'Fewer referral fees', 'Higher on Google', 'A better website', 'Better ads', 'Leaving another company']),
-    'restoration': dict(name='Restoration', hub='/restoration/', who='restoration company', place='Company name', site='yourcompany.com', board='Water, fire and mold',
-        nav=[('/restoration/seo/', 'SEO'), ('/restoration/google-ads/', 'Google Ads'), ('/restoration/local-services-ads/', 'Local Services Ads'), ('/restoration/lead-generation/', 'Leads'), ('/restoration/websites/', 'Websites'), ('/restoration/ai-search/', 'AI search'), ('/restoration/insights/', 'Articles')],
+    'restoration': dict(pic='Illustration of a flooded room with the wet drywall cut out, two air movers and a dehumidifier', name='Restoration', hub='/restoration/', who='restoration company', place='Company name', site='yourcompany.com', board='Water, fire and mold',
+        nav=[('/restoration/what-you-get/', 'What you get'), ('/restoration/seo/', 'SEO'), ('/restoration/google-business-profile/', 'Google listing'), ('/restoration/websites/', 'Websites'), ('/restoration/google-ads/', 'Google Ads'), ('/restoration/ai-search/', 'AI search'), ('/restoration/local-services-ads/', 'Local Services Ads'), ('/restoration/lead-generation/', 'Leads'), ('/restoration/insights/restoration-company-marketing/', 'First-year plan'), ('/restoration/insights/answering-emergency-calls/', 'Answering calls'), ('/restoration/insights/', 'All articles')],
         goals=['More water, fire and mold calls', 'Higher on Google', 'A better website', 'Better ads', 'Leaving another company']),
-    'construction': dict(name='Construction', hub='/construction/', who='remodeler or builder', place='Company name', site='yourcompany.com', board='Remodelers and home builders',
-        nav=[('/construction/remodelers/', 'Remodelers'), ('/construction/home-builders/', 'Home builders'), ('/construction/websites/', 'Websites'), ('/construction/seo/', 'SEO'), ('/construction/leads/', 'Leads and ads'), ('/construction/insights/remodeling-lead-cost/', 'Lead cost'), ('/construction/insights/put-prices-on-your-website/', 'Price page tool'), ('/construction/insights/construction-marketing-budget/', 'Budget'), ('/construction/commercial/', 'Commercial')],
+    'construction': dict(pic='Illustration of a house with a framed addition going up beside it', name='Construction', hub='/construction/', who='remodeler or builder', place='Company name', site='yourcompany.com', board='Remodelers and home builders',
+        nav=[('/construction/what-you-get/', 'What you get'), ('/construction/seo/', 'SEO'), ('/construction/google-business-profile/', 'Google listing'), ('/construction/websites/', 'Websites'), ('/construction/leads/', 'Leads and ads'), ('/construction/ai-search/', 'AI search'), ('/construction/remodelers/', 'Remodelers'), ('/construction/home-builders/', 'Home builders'), ('/construction/insights/construction-marketing-budget/', 'Marketing plan'), ('/construction/insights/finished-job-pages/', 'Finished job pages'), ('/construction/insights/first-call-to-signed-contract/', 'First call to signed'), ('/construction/insights/put-prices-on-your-website/', 'Price page tool'), ('/construction/insights/remodeling-lead-cost/', 'Lead cost'), ('/construction/commercial/', 'Commercial')],
         goals=['More kitchen and bath jobs', 'More additions and big remodels', 'More new homes', 'Higher on Google', 'A better website', 'Better ads', 'Leaving another company']),
 }
 ASSISTED_SLUGS = {'senior-living-marketing', 'assisted-living-seo', 'senior-living-website-design', 'assisted-living-marketing-ideas', 'assisted-living-website-study'}
@@ -75,10 +75,10 @@ def old_article(f):
 
 # ---------- shared pieces ----------
 def trade_links(current=None):
-    return ''.join(f'<a href="{t["hub"]}"{" aria-current=page" if k == current else ""}><i aria-hidden="true"></i>{t["name"]}</a>' for k, t in TRADES.items())
+    return ''.join(f'<a href="{t["hub"]}"{" aria-current=page" if k == current else ""}>{t["name"]}</a>' for k, t in TRADES.items())
 
 def header(section, path):
-    menu = trade_links() + '<a href="/pricing/">Pricing</a><a href="/about/">About us</a><a href="/blog/">Guides</a><a href="/contact/">Free audit</a>'
+    menu = ''.join(f'<a href="{t["hub"]}"><i class="t-{k}" aria-hidden="true"></i>{t["name"]}</a>' for k, t in TRADES.items()) + '<a href="/pricing/">Pricing</a><a href="/about/">About us</a><a href="/blog/">Guides</a><a href="/contact/">Free audit</a>'
     out = (f'<a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap"><a class="brand" href="/"><b>CDL</b>Marketing</a>'
            f'<nav class="trades" aria-label="Who we help">{trade_links(section)}</nav><a class="tel" href="{TEL}">{PHONE}</a><a class="btn" href="{"#audit" if path != "/privacy/" else "/contact/"}">Free audit</a>'
            f'<details class="menu"><summary>Menu</summary><nav aria-label="Menu">{menu}</nav></details></div></header>')
@@ -123,11 +123,12 @@ def form(section, heading=None, kind='audit'):
             f'<button class="btn" type="submit" disabled>{button}</button><p class="fine">We use this to answer your request. <a href="/privacy/">Privacy policy</a>.</p><p class="fine form-fallback">If the button does not work, call <a href="{TEL}">{PHONE}</a> or email <a href="mailto:caleb@cdl1.net">caleb@cdl1.net</a>.</p></fieldset>'
             '<div class="msg" role="status" aria-live="polite" aria-atomic="true"></div></form></div></div></section>')
 
-def mat(section, cls='mat', eager=False, sizes='(max-width:900px) 60vw, 100vw', name=''):
+def scene(section, shape='wide', eager=False, sizes='100vw', alt=True):
+    """The picture for a trade. Drawn 3D scenes, not photos of a client or a job. wide is 7:5, tall is 3:4."""
     s = section if section in TRADES else 'flooring'
-    vt = f' style="view-transition-name:mat-{s}"' if name else ''
+    small, big, w, h = (700, 1400, 1400, 1000) if shape == 'wide' else (420, 840, 840, 1120)
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
-    return f'<img class="{cls}" src="/assets/mat/{s}-1400.webp" srcset="/assets/mat/{s}-700.webp 700w, /assets/mat/{s}-1400.webp 1400w" sizes="{sizes}" width="1400" height="1000" alt="" {load}{vt}>'
+    return f'<img src="/assets/scene/{s}-{shape}-{big}.webp" srcset="/assets/scene/{s}-{shape}-{small}.webp {small}w, /assets/scene/{s}-{shape}-{big}.webp {big}w" sizes="{sizes}" width="{w}" height="{h}" alt="{TRADES[s]["pic"] if alt else ""}" {load}>'
 
 def crumbs(path, m):
     trail = [('Home', '/')]
@@ -183,7 +184,7 @@ def questions(body):
 def boards():
     out = ''
     for n, (k, t) in enumerate(TRADES.items()):
-        out += f'<a class="board" href="{t["hub"]}" style="--n:{n}">{mat(k, "", eager=n == 0, sizes="(max-width:700px) 230px, 260px", name=k)}<span class="tag"><b>{t["name"]}</b><span>{t["board"]}</span></span></a>'
+        out += f'<a class="board" href="{t["hub"]}"><span class="pic">{scene(k, "tall", eager=n == 0, sizes="(max-width:700px) 50vw, 260px")}</span><b>{t["name"]}</b><span class="for">{t["board"]}</span></a>'
     return f'<nav class="boards" aria-label="Pick your business">{out}</nav>'
 
 def hero(path, m):
@@ -192,16 +193,15 @@ def hero(path, m):
     act = f'<div class="actions"><a class="btn" href="#audit">{m.get("cta", "Get my free audit")}</a><a class="go" href="{TEL}">Call {PHONE}</a></div>'
     if kind == 'home':
         return f'<section class="wall"><div class="wrap"><h1>{m["h1"]}</h1><div class="wall-lead"><p>{m["lead"]}</p><div class="actions"><a class="btn" href="#audit">{m["cta"]}</a></div></div>{boards()}</div></section>'
-    if kind == 'hub':
-        sign = widgets.SIGNS.get(s); sign = f'<div class="sign">{sign()}</div>' if sign else m.get('sign', '')
-        return f'<section class="thero">{mat(s, "mat", True, name=s)}<div class="wrap"><div class="plate"><h1>{m["h1"]}</h1>{lead}{act}</div>{sign}</div></section>'
-    if kind == 'service':
-        return f'<section class="phero"><div class="txt">{crumb_html(path, m)}<h1>{m["h1"]}</h1>{lead}{act}</div><div class="slab">{mat(s, "", True, "(max-width:900px) 60vw, 30vw", name=s)}</div></section>'
+    if kind in ('hub', 'service'):
+        hub = kind == 'hub'
+        return (f'<section class="phero{" hub" if hub else ""}"><div class="txt">{"" if hub else crumb_html(path, m)}<h1>{m["h1"]}</h1>{lead}{act}</div>'
+                f'<div class="slab">{scene(s, "wide" if hub else "tall", True, "(max-width:900px) 100vw, " + ("50vw" if hub else "30vw"))}</div></section>')
     by = ''
     if m.get('published') and s != 'company':
         up = f'<br>Updated {nice(m["updated"])}' if m.get('updated') and m['updated'] != m['published'] else ''
         by = f'<div class="by"><img src="/assets/caleb-portrait-400.webp" width="400" height="500" alt=""><p>By <b><a href="/about/">Caleb Foglesong</a></b>, CDL Marketing<br>Published {nice(m["published"])}{up}</p></div>'
-    return f'<section class="ghero">{mat(s, "mat", True, name=s)}<div class="wrap">{crumb_html(path, m)}<h1>{m["h1"]}</h1>{lead}{by}</div></section>'
+    return f'<section class="ghero"><div class="wrap">{crumb_html(path, m)}<h1>{m["h1"]}</h1>{lead}{by}</div></section>'
 
 def guide(path, m, body):
     toc = []
@@ -220,10 +220,10 @@ def guide(path, m, body):
     return f'<div class="wrap guide"><div class="prose">{body}</div>{aside}</div>'
 
 def blog_index(pages):
-    groups = [('Start here', ['marketing-for-flooring-stores', 'flooring-leads', 'flooring-store-website-speed-study', 'broadlume-alternatives']),
-              ('Getting found', ['local-seo-for-flooring-stores', 'google-business-profile-for-flooring-stores', 'flooring-store-town-pages', 'flooring-store-business-listings', 'flooring-store-chatgpt-ai-search', 'schema-for-flooring-store-websites', 'google-search-console-for-flooring-stores', 'google-reviews-for-flooring-stores']),
-              ('Your website', ['flooring-store-website-checklist', 'flooring-store-co-op-website', 'flooring-store-guide-pages']),
-              ('Ads, calls and follow-up', ['google-ads-for-flooring-stores', 'facebook-ads-for-flooring-stores', 'local-services-ads-for-flooring-stores', 'local-inventory-ads-for-flooring-stores', 'flooring-store-call-tracking', 'flooring-crm'])]
+    groups = [('Flooring: start here', ['marketing-for-flooring-stores', 'flooring-leads', 'flooring-store-website-speed-study', 'broadlume-alternatives']),
+              ('Flooring: getting found', ['local-seo-for-flooring-stores', 'google-business-profile-for-flooring-stores', 'flooring-store-town-pages', 'flooring-store-business-listings', 'flooring-store-chatgpt-ai-search', 'schema-for-flooring-store-websites', 'google-search-console-for-flooring-stores', 'google-reviews-for-flooring-stores']),
+              ('Flooring: your website', ['flooring-store-website-checklist', 'flooring-store-co-op-website', 'flooring-store-guide-pages']),
+              ('Flooring: ads, calls and follow-up', ['google-ads-for-flooring-stores', 'facebook-ads-for-flooring-stores', 'local-services-ads-for-flooring-stores', 'local-inventory-ads-for-flooring-stores', 'flooring-store-call-tracking', 'flooring-crm'])]
     used = {x for _, g in groups for x in g}
     rest = [p.split('/')[2] for p, m in pages.items() if p.startswith('/blog/') and p != '/blog/' and m['section'] == 'flooring' and p.split('/')[2] not in used]
     if rest: groups.append(('More', rest))
@@ -231,7 +231,13 @@ def blog_index(pages):
     for n, (name, slugs) in enumerate(groups):
         rows = ''.join(f'<div><dt><a href="/blog/{s}/">{E(pages[f"/blog/{s}/"]["h1"])}</a></dt><dd>{E(pages[f"/blog/{s}/"]["description"])}</dd></div>' for s in slugs if f'/blog/{s}/' in pages)
         out += f'<section class="s{" white" if n % 2 else ""}"><div class="wrap"><h2>{name}</h2><dl class="ledger">{rows}</dl></div></section>'
-    out += '<section class="s sand"><div class="wrap"><h2>Guides for the other trades</h2><dl class="ledger"><div><dt>Fitness</dt><dd><a href="/fitness/guides/24-hour-gym-marketing/">24 hour gym marketing</a>, <a href="/fitness/guides/small-town-gym-marketing/">small town gym marketing</a>, <a href="/fitness/guides/gym-marketing-cost/">what gym marketing costs</a></dd></div><div><dt>Assisted living</dt><dd><a href="/blog/senior-living-marketing/">Assisted living marketing for small homes</a>, <a href="/blog/assisted-living-marketing-ideas/">marketing ideas</a>, <a href="/assisted-living/referral-fees/">referral fees</a>, <a href="/blog/assisted-living-website-study/">our 255-site study</a></dd></div><div><dt>Restoration</dt><dd><a href="/restoration/insights/">All restoration articles</a>, <a href="/restoration/water-damage-leads/">water damage leads</a></dd></div><div><dt>Construction</dt><dd><a href="/construction/insights/remodeling-lead-cost/">What a remodeling lead costs</a>, <a href="/construction/insights/put-prices-on-your-website/">put your prices on your website</a>, <a href="/construction/insights/local-services-ads-for-remodelers/">Local Services Ads for remodelers</a>, <a href="/construction/insights/angi-thumbtack-houzz-for-remodelers/">Angi, Thumbtack or Houzz</a>, <a href="/construction/insights/construction-marketing-budget/">remodeling and home builder marketing budget</a>, <a href="/construction/insights/barndominium-builder-marketing/">barndominium builder marketing</a>, <a href="/construction/insights/construction-capability-statement/">capability statement template</a></dd></div></dl></div></section>'
+    # The other four trades: every guide they have, listed the same way as flooring's.
+    first = ['/fitness/guides/gym-marketing/', '/blog/senior-living-marketing/', '/restoration/insights/restoration-company-marketing/', '/construction/insights/construction-marketing-budget/']
+    names = {'fitness': 'Gyms and studios', 'assisted-living': 'Assisted living and memory care', 'restoration': 'Restoration companies', 'construction': 'Remodelers and home builders'}
+    for n, (k, name) in enumerate(names.items()):
+        found = sorted((p for p, m in pages.items() if m['section'] == k and (m['kind'] == 'guide' or p.endswith('/referral-fees/')) and p != TRADES[k]['hub'] and not p.endswith('/insights/')), key=lambda p: (p not in first, p))
+        rows = ''.join(f'<div><dt><a href="{p}">{E(clean(pages[p]["h1"]))}</a></dt><dd>{E(pages[p]["description"])}</dd></div>' for p in found)
+        out += f'<section class="s{" white" if n % 2 else " sand"}" id="{k}"><div class="wrap"><h2>{name}</h2><dl class="ledger">{rows}</dl><p>See all of our <a href="{TRADES[k]["hub"]}">{TRADES[k]["name"].lower()} marketing</a> work.</p></div></section>'
     return out
 
 ORG = {'@type': 'Organization', '@id': DOMAIN + '/#organization', 'name': 'CDL Marketing', 'alternateName': ['CDL Management', 'cdlmanagement.com'], 'url': DOMAIN + '/', 'logo': DOMAIN + '/assets/logo-512.png', 'telephone': '+1-217-217-1705', 'email': 'caleb@cdl1.net',
@@ -287,7 +293,7 @@ def render(path, m, pages):
     return out
 
 def llms(pages):
-    lines = ['# CDL Marketing', '', '> ' + ORG['description'] + ' Based in Kirksville, Missouri, working across the United States. Services: SEO, websites, Google and Facebook ads, and AI search. Month to month, no long contract. Flooring marketing is $1,750 per showroom per month, ad spend separate.', '', f'Contact: {PHONE}, caleb@cdl1.net. Founder: Caleb Foglesong.']
+    lines = ['# CDL Marketing', '', '> ' + ORG['description'] + ' Based in Kirksville, Missouri, working across the United States. Services: SEO, websites, Google and Facebook ads, and AI search. Month to month, no long contract. The flooring Growth Platform is $1,750 per showroom per month and includes a CRM; ad spend and a start-up fee are separate.', '', f'Contact: {PHONE}, caleb@cdl1.net. Founder: Caleb Foglesong.']
     for k, t in list(TRADES.items()) + [('company', dict(name='Company'))]:
         lines += ['', f'## {t["name"]}'] + [f'- [{m["title"]}]({DOMAIN}{p}): {m["description"]}' for p, m in sorted(pages.items(), key=lambda x: (x[1]['kind'] != 'hub', x[1]['kind'] != 'service', x[0])) if m['section'] == k]
     return '\n'.join(lines) + '\n'
