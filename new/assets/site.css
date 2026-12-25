@@ -131,6 +131,7 @@ strong,b{font-weight:700}
 .figs{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:34px clamp(22px,3vw,46px)}
 .figs li{margin:0;display:flex;flex-direction:column;gap:8px}
 .figs b{font-size:clamp(3.4rem,6.2vw,5.4rem);line-height:.86;font-stretch:66%;font-weight:800;color:var(--accent);white-space:nowrap}
+.figs b.long,.prose .figs b.long{font-size:clamp(1.9rem,2.9vw,2.6rem);line-height:1;white-space:normal;align-content:end;min-height:1.3em}
 .s.dark .figs b{color:var(--bright)}.s.rust .figs b{color:var(--white)}
 .figs span{font-size:1.04rem;line-height:1.42;max-width:28ch}
 .figs+.big{margin-top:40px}
