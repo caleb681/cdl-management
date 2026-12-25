@@ -269,7 +269,7 @@ tr.us th,tr.us td{background:#ed773a26}tr.us th{padding-left:14px}
 @media(max-width:760px){.plans{grid-template-columns:minmax(0,1fr)}.plans .btn{width:100%}}
 @media(max-width:700px){body{font-size:17px}.top .wrap{min-height:70px;gap:12px}.top .tel,.top .wrap>.btn{display:none}.brand{font-size:27px}
 .cols2,.pair,.sheet .two{grid-template-columns:minmax(0,1fr)}
-.boards{grid-template-columns:1fr 1fr;gap:26px 14px}.board:first-child{grid-column:1/-1}.board:first-child .pic{aspect-ratio:7/5}.board .pic{aspect-ratio:1;margin-bottom:10px}.board .for{font-size:.9rem}
+.boards{grid-template-columns:1fr 1fr;gap:26px 14px}.board:first-child{grid-column:1/-1}.board:first-child .pic{aspect-ratio:7/5}.board img{object-position:50% 72%}.board .pic{aspect-ratio:1;margin-bottom:10px}.board .for{font-size:.9rem}
 .actions .btn{width:100%}
 .steps>li{grid-template-columns:minmax(0,1fr)}.steps>li>*{grid-column:1}
 table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}table.stack,table.stack tbody,table.stack tr,table.stack th,table.stack td,table.stack caption{display:block}
