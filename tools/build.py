@@ -123,7 +123,7 @@ def form(section, heading=None, kind='audit'):
             f'<button class="btn" type="submit" disabled>{button}</button><p class="fine">We use this to answer your request. <a href="/privacy/">Privacy policy</a>.</p><p class="fine form-fallback">If the button does not work, call <a href="{TEL}">{PHONE}</a> or email <a href="mailto:caleb@cdl1.net">caleb@cdl1.net</a>.</p></fieldset>'
             '<div class="msg" role="status" aria-live="polite" aria-atomic="true"></div></form></div></div></section>')
 
-def mat(section, cls='mat', eager=False, sizes='100vw', name=''):
+def mat(section, cls='mat', eager=False, sizes='(max-width:900px) 60vw, 100vw', name=''):
     s = section if section in TRADES else 'flooring'
     vt = f' style="view-transition-name:mat-{s}"' if name else ''
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
@@ -161,12 +161,18 @@ def tables(body):
         # The first cell of a row names it.
         rest = re.sub(r'(<tr[^>]*>\s*)<td data-l="[^"]*"([^>]*)>(.*?)</td>', r'\1<th scope="row"\2>\3</th>', rest, flags=re.S)
         t = start + rest
-        return re.sub(r'<table[^>]*>', '<table class="stack">', t, count=1)
+        return re.sub(r'<table[^>]*>', f'<table class="stack{" two" if len(cols) == 2 else ""}">', t, count=1)
     return re.sub(r'<table.*?</table>', one, body, flags=re.S)
+
+def curly(t):
+    """Typeset apostrophes in visible text only."""
+    return ''.join(x if x.startswith('<') else re.sub(r"(?<=\w)'(?=\w|\s|[.,;:?!)]|$)", '’', x) for x in re.split(r'(<[^>]*>)', t))
 
 def expand(body):
     body = re.sub(r'\{\{tool:([a-z-]+)\}\}', lambda m: widgets.tool(m.group(1)), body)
     body = re.sub(r'\{\{visual:([a-z-]+)\}\}', lambda m: widgets.VISUALS[m.group(1)](), body)
+    # Long figures, such as a price range, get a smaller size so they fit their column.
+    body = re.sub(r'<ul class="figs">.*?</ul>', lambda u: re.sub(r'<b>(.*?)</b>', lambda b: b.group(0) if len(clean(b.group(1))) < 8 else f'<b class="long">{b.group(1)}</b>', u.group(0), flags=re.S), body, flags=re.S)
     return tables(body)
 
 def questions(body):
@@ -177,7 +183,7 @@ def questions(body):
 def boards():
     out = ''
     for n, (k, t) in enumerate(TRADES.items()):
-        out += f'<a class="board" href="{t["hub"]}" style="--n:{n}">{mat(k, "", eager=n == 0, sizes="(max-width:700px) 100vw, 260px", name=k)}<span class="tag"><b>{t["name"]}</b><span>{t["board"]}</span></span></a>'
+        out += f'<a class="board" href="{t["hub"]}" style="--n:{n}">{mat(k, "", eager=n == 0, sizes="(max-width:700px) 230px, 260px", name=k)}<span class="tag"><b>{t["name"]}</b><span>{t["board"]}</span></span></a>'
     return f'<nav class="boards" aria-label="Pick your business">{out}</nav>'
 
 def hero(path, m):
@@ -190,7 +196,7 @@ def hero(path, m):
         sign = widgets.SIGNS.get(s); sign = f'<div class="sign">{sign()}</div>' if sign else m.get('sign', '')
         return f'<section class="thero">{mat(s, "mat", True, name=s)}<div class="wrap"><div class="plate"><h1>{m["h1"]}</h1>{lead}{act}</div>{sign}</div></section>'
     if kind == 'service':
-        return f'<section class="phero"><div class="txt">{crumb_html(path, m)}<h1>{m["h1"]}</h1>{lead}{act}</div><div class="slab">{mat(s, "", True, "(max-width:900px) 100vw, 30vw", name=s)}</div></section>'
+        return f'<section class="phero"><div class="txt">{crumb_html(path, m)}<h1>{m["h1"]}</h1>{lead}{act}</div><div class="slab">{mat(s, "", True, "(max-width:900px) 60vw, 30vw", name=s)}</div></section>'
     by = ''
     if m.get('published') and s != 'company':
         up = f'<br>Updated {nice(m["updated"])}' if m.get('updated') and m['updated'] != m['published'] else ''
@@ -262,7 +268,8 @@ def og(m):
 def render(path, m, pages):
     kind = m['kind']
     body = blog_index(pages) if path == '/blog/' else expand(m['body'])
-    main = hero(path, m)
+    body = curly(body)
+    main = curly(hero(path, m))
     if kind == 'guide': main += guide(path, m, body)
     else: main += body
     if path == '/free-mockup/': main += form('company', kind='mockup')

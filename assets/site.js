@@ -7,7 +7,8 @@ document.addEventListener('click', e => {
   if (menu?.open && (!menu.contains(e.target) || e.target.closest('nav a'))) menu.open = false;
 });
 if (matchMedia('(max-width:900px)').matches) document.querySelector('.toc details')?.removeAttribute('open');
-document.querySelector('.sub [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+const here = document.querySelector('.sub [aria-current]');
+if (here) here.parentElement.scrollLeft = here.offsetLeft - 40;
 
 for (const form of document.querySelectorAll('[data-lead-form]')) {
   const status = form.querySelector('[role=status]');

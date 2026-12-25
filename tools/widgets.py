@@ -117,7 +117,7 @@ def floor():
         x = -r.randint(0, 24)
         while x < 100:
             w = r.randint(34, 58)
-            out.append(f'<i style="--i:{i};left:{x}%;width:{w}%;top:calc({row}*100%/9);background-position:{-r.randint(0,900)}px {-(r.randint(0,5)*166+4)}px"></i>')
+            out.append(f'<i style="--i:{i};left:{x}%;width:{w}%;top:calc({row}*100%/9);background-position:{-r.randint(0,900)}px {r.randint(0,5)*20}%"></i>')
             x += w; i += 1
     return '<div class="floor" aria-hidden="true">' + ''.join(out) + '</div>'
 
