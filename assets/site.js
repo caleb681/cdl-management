@@ -1,29 +1,13 @@
-/* Navigation is optional; all content and links remain in HTML. */
-const toggle = document.querySelector('.menu-toggle');
-const mobile = document.querySelector('.mobile-nav');
-const disclosure = document.querySelector('.mobile-disclosure');
-function closeMobileMenu() {
-  if (disclosure) disclosure.open = false;
-}
+/* The menu is optional; every link stays in the HTML. */
+const menu = document.querySelector('.menu');
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
-  const serviceMenu = document.querySelector('.nav-services[open]');
-  if (serviceMenu) { serviceMenu.open = false; serviceMenu.querySelector('summary').focus(); }
-  if (disclosure?.open) { closeMobileMenu(); toggle.focus(); }
-});
-mobile?.addEventListener('click', e => {
-  if (e.target.closest('a')) closeMobileMenu();
-});
-window.matchMedia('(min-width: 821px)').addEventListener('change', e => {
-  if (!e.matches) return;
-  const moveFocus = disclosure?.contains(document.activeElement);
-  closeMobileMenu();
-  if (moveFocus) document.querySelector('.site-header .brand')?.focus();
+  if (e.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary').focus(); }
 });
 document.addEventListener('click', e => {
-  const menu = document.querySelector('.nav-services[open]');
-  if (menu && !menu.contains(e.target)) menu.open = false;
+  if (menu?.open && (!menu.contains(e.target) || e.target.closest('nav a'))) menu.open = false;
 });
+if (matchMedia('(max-width:900px)').matches) document.querySelector('.toc details')?.removeAttribute('open');
+document.querySelector('.sub [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 
 for (const form of document.querySelectorAll('[data-lead-form]')) {
   const status = form.querySelector('[role=status]');
@@ -35,9 +19,9 @@ for (const form of document.querySelectorAll('[data-lead-form]')) {
   if (!['audit', 'mockup'].includes(kind)) continue;
   const goal = form.querySelector('[name=goal]');
   let busy = false, complete = false, uncertain = false, offlineWarning = false;
-  goal?.addEventListener('change', () => {
-    if (!busy && !complete && !uncertain) button.textContent = goal.value.startsWith('Switch providers:') ? 'Request my switching review' : form.dataset.industry ? 'Request my free marketing audit' : 'Request my free growth audit';
-  });
+  const label = button.textContent;
+  const shown = form.querySelector('[data-for]');
+  form.querySelector('[name=showroom]')?.addEventListener('input', e => { shown.textContent = e.target.value.trim() ? 'For ' + e.target.value.trim() : 'No cost. No contract.'; });
   const requiredInputs = [...form.querySelectorAll('input[required]')];
   for (const input of requiredInputs) input.addEventListener('input', () => input.setCustomValidity(''));
   website?.addEventListener('input', () => website.setCustomValidity(''));
@@ -65,13 +49,14 @@ for (const form of document.querySelectorAll('[data-lead-form]')) {
     status.tabIndex = -1; status.focus();
     fields.disabled = true;
     fields.setAttribute('aria-busy', 'true');
+    const trade = form.dataset.industry || values.trade;
     const payload = {
-      business_name: values.showroom + (form.dataset.industry ? ' (' + form.dataset.industry + ')' : ''), name: values.name, contact_name: values.name,
+      business_name: values.showroom + (trade ? ' (' + trade + ')' : ''), name: values.name, contact_name: values.name,
       email: values.email, phone: values.phone, website: normalizeWebsite(values.website),
       company_website_hp: '',
-      ...(kind === 'audit' ? {city: values.city, monthly_revenue: values.revenue, biggest_goal: values.goal} : {vertical: values.vertical})
+      ...(kind === 'audit' ? {city: values.city, monthly_revenue: '', biggest_goal: values.goal} : {vertical: values.vertical})
     };
-    const requestLabel = kind === 'mockup' ? 'design request' : values.goal?.startsWith('Switch providers:') ? 'switching review request' : 'audit request';
+    const requestLabel = kind === 'mockup' ? 'design request' : 'audit request';
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 18000);
     try {
@@ -90,8 +75,9 @@ for (const form of document.querySelectorAll('[data-lead-form]')) {
       const duplicate = result.duplicate === true;
       complete = true;
       fields.hidden = true;
-      status.classList.add('form-success');
-      showFormStatus(status, duplicate ? `We already received this ${requestLabel}. There is no need to send it again. Contact us below if you need to correct anything.` : `We received your ${requestLabel}. We’ll review your request and contact you about the next step.`);
+      status.classList.add('ok');
+      showFormStatus(status, duplicate ? `We already received this ${requestLabel}. There is no need to send it again. Contact us below if you need to correct anything.` : `We received your ${requestLabel}. Caleb will look at your business and get back to you. If it can’t wait, call us.`);
+      { const stamp = document.createElement('div'); stamp.className = 'stamp'; stamp.textContent = duplicate ? 'On file' : 'Received'; status.prepend(stamp); }
       if (!duplicate) try { window.cdlTrackLead?.(kind === 'audit' ? 'Growth Audit' : 'Free Mockup'); } catch {}
       // Tell our sales system a request just arrived so someone hears about it right away.
       // It carries no details: the system reads the saved request itself.
@@ -99,7 +85,7 @@ for (const form of document.querySelectorAll('[data-lead-form]')) {
     } catch(error) {
       uncertain = error.message !== 'rejected';
       showFormStatus(status, uncertain ? 'We could not confirm delivery. Your request may have arrived. Please call or email us before sending again. Your details remain here.' : 'Your request was not accepted. Check your details or try again later, or contact us below. Your details remain here.');
-      button.disabled = uncertain; button.textContent = uncertain ? 'Delivery unconfirmed' : 'Send request';
+      button.disabled = uncertain; button.textContent = uncertain ? 'Delivery unconfirmed' : label;
     } finally { clearTimeout(timer); busy = false; fields.disabled = false; fields.removeAttribute('aria-busy'); }
   });
   // Enable only after the handler is ready; the initial HTML remains usable if
