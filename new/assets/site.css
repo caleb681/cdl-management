@@ -55,7 +55,7 @@ strong,b{font-weight:700}
 .wall{padding-top:clamp(20px,3vw,40px);overflow:hidden}
 .wall h1{font-size:clamp(3.1rem,8.2vw,7.9rem);max-width:none}
 .wall h1 span{display:block}.wall h1 span+span{color:var(--accent)}
-.wall-lead{display:grid;grid-template-columns:minmax(0,1.25fr) auto;gap:20px 60px;align-items:end;margin:clamp(18px,2vw,30px) 0 clamp(34px,3.6vw,50px)}
+.wall-lead{display:grid;grid-template-columns:minmax(0,62ch) auto;justify-content:start;gap:20px 56px;align-items:center;margin:clamp(18px,2vw,30px) 0 clamp(34px,3.6vw,50px)}
 .wall-lead p{margin:0;font-size:1.14rem;max-width:62ch}.wall-lead .actions{margin:0}
 .boards{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1.2vw,18px);align-items:end;height:clamp(290px,43vh,470px);position:relative}
 .boards::after{content:'';position:absolute;left:-50vw;right:-50vw;bottom:0;height:16px;background:linear-gradient(#3a3e34,#1b1d18);z-index:3}
