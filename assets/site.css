@@ -209,23 +209,32 @@ tr.us th,tr.us td{background:#ed773a26}tr.us th{padding-left:14px}
 .s.dark .scale>i small{color:var(--white)}
 .sheet{background:var(--white);border:1px solid var(--line);padding:clamp(20px,4vw,48px);margin:0 clamp(14px,2vw,26px) 24px}
 .sheet h4{font-stretch:72%;font-weight:800;font-size:2.3rem;line-height:1;margin:0 0 4px}.sheet h5{font-size:1.05rem;margin:20px 0 6px;border-bottom:2px solid var(--accent);padding-bottom:5px}.sheet p{margin:0 0 6px}.sheet ul{margin:0}
+.sheet .money{font-stretch:72%;font-weight:800;font-size:1.9rem;line-height:1.1;color:var(--accent);margin:10px 0 12px}.sheet .money.empty{color:#8a5a45}
 .sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
 .sheet .empty{color:#766f64}
 .toolbar{display:flex;flex-wrap:wrap;gap:12px;padding:0 clamp(14px,2vw,26px) 26px}
 
-/* The floor goes down as you scroll */
-.install{view-timeline:--floor block;position:relative}
-.install .split{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:stretch}
-.floor{position:relative;min-height:560px;overflow:hidden;border-radius:3px;background:#c9bda9}
-.floor::before{content:'';position:absolute;left:0;right:0;top:50%;height:2px;background:var(--accent);opacity:.65}
-.floor i{position:absolute;height:calc(100%/9);background:url(/assets/mat/flooring-1400.webp);background-size:1500px 600%;box-shadow:inset 0 0 0 1px #0005}
-@supports ((animation-timeline:view()) and (animation-range:0% 100%)){@media (prefers-reduced-motion:no-preference){
-.floor i{animation:lay linear both;animation-timeline:--floor;animation-range:cover calc(16% + var(--i)*1.7%) cover calc(24% + var(--i)*1.7%)}
-}}
-@keyframes lay{from{transform:translate(70px,-34px) rotate(2deg);opacity:0}}
+/* The floor goes in as you read the steps. site.js adds .live and s1 to s5; with no script it is a finished floor. */
+.install{position:relative}
+.install .split{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.floor{position:sticky;top:24px;align-self:start;height:min(76vh,620px);overflow:hidden;border-radius:3px;background:#cfbb95;isolation:isolate}
+.floor svg{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.floor .over{z-index:2}
+.floor i{position:absolute;height:calc(100%/9 + 1px);background:url(/assets/mat/flooring-1400.webp);background-size:1500px 600%;box-shadow:inset 0 0 0 1px #0005}
+.floor .level{opacity:0}
+.floor .cap{position:absolute;z-index:3;left:0;right:0;bottom:0;margin:0;max-width:none;padding:10px 16px 11px;background:var(--white);font-weight:700;line-height:1.3}.floor .cap b{color:var(--accent);margin-right:6px}
+.floor.live .patches path{transform:scale(0);transform-box:fill-box;transform-origin:center;transition:transform .45s cubic-bezier(.2,.9,.3,1.15)}.floor.live .patches path:nth-child(2){transition-delay:.16s}.floor.live .patches path:nth-child(3){transition-delay:.32s}
+.floor.live.s1 .patches path{transform:none}
+.floor.live .chalk{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s ease-out}.floor.live.s2 .chalk{stroke-dashoffset:0}
+.floor.live i{opacity:0;transform:translate(46px,-30px) rotate(3deg);transition:transform .34s cubic-bezier(.2,.8,.3,1),opacity .16s;transition-delay:calc(var(--i)*62ms)}.floor.live.s3 i{opacity:1;transform:none}
+.floor.live .level{transform:translateX(-340px);transition:transform .7s cubic-bezier(.2,.8,.3,1),opacity .3s}.floor.live.s4 .level{opacity:1;transform:none}.floor.live.s5 .level{opacity:0;transform:translateX(340px)}
+.floor.live .bubble{transform:translateX(-22px)}.floor.live.s4 .bubble{transform:none;transition:transform .8s .6s cubic-bezier(.3,1.7,.5,1)}
+.floor.live .sun{opacity:0;transition:opacity 1s}.floor.live.s5 .sun{opacity:.34}
+.install .steps li>b{transition:color .3s}.install .steps li.on>b{color:var(--accent)}
 @media (prefers-reduced-motion:no-preference){
 .board{animation:stand .7s calc(var(--n,0)*90ms) cubic-bezier(.2,.9,.25,1) backwards}
-.draw :is(line,rect,polyline){stroke-dasharray:1;animation:draw 1.5s calc(var(--n,0)*110ms + .2s) ease-out backwards}
+.draw .new{animation:pop .5s calc(var(--n,0)*110ms + .5s) backwards}
+.draw :is(line,rect,polyline):not(.new){stroke-dasharray:1;animation:draw 1.5s calc(var(--n,0)*110ms + .2s) ease-out backwards}
 .plates g{animation:load .55s calc(var(--n)*170ms + .3s) cubic-bezier(.2,.9,.3,1.1) backwards}
 .dots circle{animation:pop .4s calc(var(--n)*28ms + .2s) backwards}
 }
@@ -235,7 +244,10 @@ tr.us th,tr.us td{background:#ed773a26}tr.us th{padding-left:14px}
 @keyframes load{from{transform:translateX(var(--from));opacity:0}}
 @keyframes pop{from{opacity:0}}
 
-.year{width:100%}
+.yearbox{margin:0}.yearbox figcaption{font-weight:800;font-stretch:80%;font-size:1.4rem;line-height:1.12;margin-bottom:18px}
+.year{width:100%}.year rect{fill:#ffffff30}.year .hit{fill:#fffdf9}.year.run rect{opacity:.28}.year.run rect.d{opacity:1}
+.yearbox p{margin:18px 0 0;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.draw .new{stroke-dasharray:13 11}
 .who{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,84px);align-items:center}
 .who img{border-radius:3px;width:100%;height:auto}
 .price b{display:block;font-stretch:66%;font-weight:800;font-size:clamp(4.6rem,11vw,10rem);line-height:.84;color:var(--accent)}
@@ -290,7 +302,7 @@ tr.us th,tr.us td{background:#ed773a26}tr.us th{padding-left:14px}
 @media(max-width:900px){.split,.who,.faqwrap,.order .wrap,.install .split,.guide{grid-template-columns:minmax(0,1fr)}.cols3{grid-template-columns:minmax(0,1fr)}.wall-lead{grid-template-columns:minmax(0,1fr)}
 .toc{position:static;order:-1;max-height:none;border-block:1px solid var(--line)}.toc a.btn{display:none}.toc summary{padding:12px 0}.toc summary::after{content:' +';color:var(--accent)}.toc details[open] summary::after{content:' \2212'}
 .thero{padding-top:0}.thero>.mat{position:static;height:190px;display:block}.thero .wrap{grid-template-columns:minmax(0,1fr);margin-top:-64px}.sign{padding-bottom:0;max-width:520px}
-.floor{min-height:340px;order:-1}
+.install .split{display:flex;flex-direction:column;align-items:stretch}.floor{order:-1;align-self:stretch;flex:none;top:0;height:clamp(190px,38vh,300px);height:clamp(190px,38svh,300px);z-index:2}
 .phero{grid-template-columns:minmax(0,1fr)}.phero .slab{order:-1;min-height:92px;height:92px}.phero .txt{padding-inline:var(--gut)}
 .ledger>div,.prose .ledger>div{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){body{font-size:17px}.top .wrap{min-height:70px;gap:12px}.top .tel,.top .wrap>.btn{display:none}.brand{font-size:27px}

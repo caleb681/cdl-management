@@ -10,6 +10,48 @@ if (matchMedia('(max-width:900px)').matches) document.querySelector('.toc detail
 const here = document.querySelector('.sub [aria-current]');
 if (here) here.parentElement.scrollLeft = here.offsetLeft - 40;
 
+/* Two small animations on the home page. Both start from a finished picture, so nothing is missing if this never runs. */
+const moves = 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches;
+const year = moves && document.querySelector('[data-year]');
+if (year) {
+  const svg = year.querySelector('svg'), days = [...svg.querySelectorAll('rect')], day = year.querySelector('[data-day]'), edits = year.querySelector('[data-edits]');
+  let n = 0, e = 0, t0 = 0;
+  const step = t => {
+    t0 ||= t;
+    const to = Math.min(days.length, Math.ceil((t - t0) / 4200 * days.length));
+    for (; n < to; n++) { days[n].classList.add('d'); if (days[n].classList.contains('hit')) e++; }
+    day.textContent = n; edits.textContent = e;
+    if (n < days.length) requestAnimationFrame(step);
+  };
+  new IntersectionObserver(([x], io) => {
+    if (!x.isIntersecting) return;
+    io.disconnect(); svg.classList.add('run'); requestAnimationFrame(step);
+  }, { threshold: .55 }).observe(svg);
+}
+const floor = moves && document.querySelector('[data-floor]');
+if (floor) {
+  const steps = [...floor.closest('section').querySelectorAll('.steps>li')], count = floor.querySelector('.cap b'), name = floor.querySelector('.cap span');
+  let at = 0, want = 0, timer = 0;
+  const show = () => {
+    count.textContent = Math.max(1, at) + ' of ' + steps.length;
+    name.textContent = steps[Math.max(1, at) - 1].querySelector('b').textContent;
+    steps.forEach((li, i) => li.classList.toggle('on', i === at - 1));
+  };
+  // One step at a time, however fast the page is scrolled, so the floor always finishes in order.
+  const next = () => {
+    timer = 0;
+    if (at >= want) return;
+    at++; floor.classList.add('s' + at); show();
+    timer = setTimeout(next, [0, 750, 700, 2300, 1500, 0][at]);
+  };
+  const aim = n => { if (n > want) { want = n; if (!timer) next(); } };
+  const reset = () => { clearTimeout(timer); at = want = timer = 0; floor.className = 'floor live'; show(); };
+  reset();
+  new IntersectionObserver(([x]) => { if (x.isIntersecting) aim(1); else reset(); }, { threshold: .5 }).observe(floor);
+  const seen = new IntersectionObserver(list => { for (const x of list) if (x.isIntersecting) aim(steps.indexOf(x.target) + 1); }, { rootMargin: '0px 0px -20% 0px', threshold: .4 });
+  steps.forEach(li => seen.observe(li));
+}
+
 for (const form of document.querySelectorAll('[data-lead-form]')) {
   const status = form.querySelector('[role=status]');
   const button = form.querySelector('[type=submit]');
