@@ -48,7 +48,7 @@ if (floor) {
   const reset = () => { clearTimeout(timer); at = want = timer = 0; floor.className = 'floor live'; show(); };
   reset();
   new IntersectionObserver(([x]) => { if (x.isIntersecting) aim(1); else reset(); }, { threshold: .5 }).observe(floor);
-  const seen = new IntersectionObserver(list => { for (const x of list) if (x.isIntersecting) aim(steps.indexOf(x.target) + 1); }, { rootMargin: '0px 0px -20% 0px', threshold: .4 });
+  const seen = new IntersectionObserver(list => { for (const x of list) if (x.isIntersecting) aim(steps.indexOf(x.target) + 1); }, { rootMargin: '0px 0px -28% 0px', threshold: .4 });
   steps.forEach(li => seen.observe(li));
 }
 
