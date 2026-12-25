@@ -118,7 +118,7 @@ strong,b{font-weight:700}
 .cols3>*,.cols2>*{border-top:3px solid currentColor;padding-top:18px}
 .cols3 p,.cols2 p{font-size:1.02rem}
 .src,cite{font-style:normal;font-size:.9rem;color:var(--muted);line-height:1.45}
-.s.rust .src,.s.rust cite{color:var(--white)}
+.s.rust :is(.src,cite,.go){color:var(--white)}.s.dark .faq summary::after{color:var(--bright)}.s.rust .faq summary::after{color:var(--white)}
 
 /* Ruled rows */
 .ledger{margin:0;border-top:2px solid currentColor}

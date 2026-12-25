@@ -9,6 +9,9 @@ for(const t of d.querySelectorAll('.tbl')){if(t.scrollWidth>t.clientWidth+2)bad.
 for(const e of d.querySelectorAll('h1,h2,h3,.figs b,.out b,.btn,.price b')){if(e.scrollWidth>e.clientWidth+3&&e.clientWidth)bad.push('text over '+e.tagName+' "'+e.textContent.trim().slice(0,40)+'"')}
 if(d.querySelector('[data-out]')&&[...d.querySelectorAll('[data-out]')].some(e=>/^\.\.\.$|NaN/.test(e.textContent)))bad.push('tool did not run');
 if(d.fonts&&![...d.fonts].some(x=>x.status=='loaded'))bad.push('font?');
+if(w==375){const L=c=>{const a=c.match(/[\d.]+/g).map(Number);return [a,.2126*g(a[0])+.7152*g(a[1])+.0722*g(a[2])]},g=x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4};
+for(const e of d.querySelectorAll('body *')){if(!e.offsetParent||e.closest('svg,.sr-only,.skip,.hp,[disabled],.board,.floor'))continue;if(![...e.childNodes].some(n=>n.nodeType==3&&n.textContent.trim()))continue;const s=v.getComputedStyle(e);let b=e,bg=null;while(b){const c=v.getComputedStyle(b).backgroundColor,m=c.match(/[\d.]+/g).map(Number);if(m.length<4||m[3]>.9){bg=c;break}b=b.parentElement}if(!bg)continue;const A=L(s.color)[1],B=L(bg)[1],r=(Math.max(A,B)+.05)/(Math.min(A,B)+.05),z=parseFloat(s.fontSize),big=z>=24||(z>=18.6&&+s.fontWeight>=700);if(r<(big?3:4.5)){bad.push('contrast '+r.toFixed(1)+' '+e.tagName+'.'+e.className+' "'+e.textContent.trim().slice(0,24)+'"')}}
+for(const e of d.querySelectorAll('.btn,.menu summary,.toc summary,.faq summary,.sub a,input:not([type=checkbox]):not(.hp input),select')){const r=e.getBoundingClientRect();if(r.height&&r.height<40&&!e.closest('.hp'))bad.push('small tap '+e.tagName+' '+Math.round(r.height))}}
 if(bad.length)out.push(w+' '+p+' | '+[...new Set(bad)].join(' ; '))}f.remove()}
 o.textContent='DONE '+P.length+' pages x '+W.length+'\n'+out.join('\n')},7000)
 </script>
