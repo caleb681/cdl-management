@@ -10,5 +10,5 @@ for(const e of d.querySelectorAll('h1,h2,h3,.figs b,.out b,.btn,.price b')){if(e
 if(d.querySelector('[data-out]')&&[...d.querySelectorAll('[data-out]')].some(e=>/^\.\.\.$|NaN/.test(e.textContent)))bad.push('tool did not run');
 if(d.fonts&&![...d.fonts].some(x=>x.status=='loaded'))bad.push('font?');
 if(bad.length)out.push(w+' '+p+' | '+[...new Set(bad)].join(' ; '))}f.remove()}
-o.textContent='DONE '+P.length+' pages x '+W.length+'\n'+out.join('\n')},2500)
+o.textContent='DONE '+P.length+' pages x '+W.length+'\n'+out.join('\n')},7000)
 </script>
