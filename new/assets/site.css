@@ -110,6 +110,7 @@ strong,b{font-weight:700}
 .ledger>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 36px;padding:20px 0;border-bottom:1px solid var(--line)}
 .s.dark .ledger>div{border-color:#ffffff30}
 .ledger dt{font-weight:800;font-stretch:80%;font-size:1.4rem;line-height:1.12}
+.ledger+p,.steps+p{margin-top:26px}
 .ledger dd{margin:0;max-width:62ch}.ledger dd p:last-child{margin:0}
 
 /* Figures */
