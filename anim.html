@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><meta name=robots content=noindex><title>anim</title><pre id=o>waiting</pre><script>
+setTimeout(async()=>{const q=new URLSearchParams(location.hash.slice(1)),w=+q.get('w')||390,h=+q.get('h')||660,stop=q.get('stop');const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const f=document.createElement('iframe');f.style.cssText=`width:${w}px;height:${h}px;border:0`;document.body.prepend(f);await new Promise(r=>{f.onload=r;f.src='artifact/index.html'});await wait(1500);
+const g=f.contentDocument.getElementById('site'),v=g.contentWindow,d=g.contentDocument,out=['shell '+w+'x'+h+' frame '+g.clientWidth+'x'+g.clientHeight];d.documentElement.style.scrollBehavior='auto';
+const fl=d.querySelector('.floor'),yr=d.querySelector('[data-year]');
+const say=n=>{const r=fl.getBoundingClientRect(),on=[...fl.querySelectorAll('i')].filter(i=>+v.getComputedStyle(i).opacity>.9).length;out.push(n+' y='+Math.round(v.scrollY)+' floor '+Math.round(r.top)+'..'+Math.round(r.bottom)+' class="'+fl.className+'" planks '+on+'/'+fl.querySelectorAll('i').length+' cap="'+fl.querySelector('.cap').textContent+'"')};
+say('load');out.push('year at load: '+yr.querySelector('p').textContent);
+const top=e=>e.getBoundingClientRect().top+v.scrollY;
+v.scrollTo(0,top(yr)-120);await wait(1500);out.push('year 1.5s: '+yr.querySelector('p').textContent);await wait(3800);out.push('year 5s: '+yr.querySelector('p').textContent);
+const st=[...d.querySelectorAll('.install .steps>li')];
+v.scrollTo(0,top(d.querySelector('.install'))-40);await wait(1200);say('section in');
+if(stop==='0'){o.textContent=out.join('\n');return}
+for(let i=0;i<st.length;i++){v.scrollTo(0,top(st[i])-g.clientHeight*.62);await wait(i==2?3200:1700);say('step '+(i+1));if(stop==i+1){o.textContent=out.join('\n');return}}
+v.scrollTo(0,0);await wait(400);say('scrolled away');v.scrollTo(0,top(st[4])-g.clientHeight*.5);await wait(7500);say('jumped straight to step 5');
+o.textContent='DONE\n'+out.join('\n')},7000)</script>

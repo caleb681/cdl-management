@@ -61,13 +61,13 @@ for (const tool of document.querySelectorAll('[data-speed]')) {
   };
   input.addEventListener('input', update); update();
 }
-// Would an owner shortlist you?
+// Would a homeowner call you?
 for (const tool of document.querySelectorAll('[data-shortlist]')) {
   const boxes = [...tool.querySelectorAll('input[type=checkbox]')], big = tool.querySelector('[data-out=big]'), text = tool.querySelector('[data-out=text]');
   const update = () => {
     const left = boxes.filter(b => !b.checked), n = boxes.length - left.length;
     big.textContent = n + ' of ' + boxes.length;
-    text.textContent = n === boxes.length ? 'An owner can check you out in a minute. Now make sure they can find you.' : n === 0 ? 'Check every line that is true of your website today.' : 'Fix this one first: ' + left[0].dataset.fix;
+    text.textContent = n === boxes.length ? 'A homeowner can size you up in a minute. Now make sure they can find you.' : n === 0 ? 'Check every line that is true of your website today.' : 'Fix this one first: ' + left[0].dataset.fix;
   };
   tool.addEventListener('change', update); update();
 }
