@@ -2,6 +2,6 @@
 setTimeout(async()=>{const q=new URLSearchParams(location.hash.slice(1)),w=+q.get('w')||390,h=+q.get('h')||700;const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const f=document.createElement('iframe');f.style.cssText=`width:${w}px;height:${h}px;border:0`;document.body.prepend(f);await new Promise(r=>{f.onload=r;f.src='artifact/index.html'});await wait(2500);
 const g=f.contentDocument.getElementById('site'),v=g.contentWindow,d=g.contentDocument,i=d.querySelector('[data-film]'),out=[],n=()=>i.src.split('/').pop()+' '+i.naturalWidth+'x'+i.naturalHeight+' complete='+i.complete;
-out.push('at load: '+n());d.documentElement.style.scrollBehavior='auto';v.scrollTo(0,i.getBoundingClientRect().top+v.scrollY-80);const t=performance.now();let last='';
+out.push('at load: '+n()+' reduced='+v.matchMedia('(prefers-reduced-motion:reduce)').matches);try{const z=new v.Image();z.src=i.dataset.film;await z.decode();out.push('film ok '+z.naturalWidth+' '+z.src.slice(-60))}catch(e){out.push('film err '+e+' '+i.dataset.film)}d.documentElement.style.scrollBehavior='auto';v.scrollTo(0,i.getBoundingClientRect().top+v.scrollY-80);const t=performance.now();let last='';
 for(let k=0;k<60;k++){const s=n();if(s!==last){out.push(Math.round(performance.now()-t)+' ms: '+s);last=s}await wait(50)}
 o.textContent='SCROLLED\n'+out.join('\n')},7000)</script>
