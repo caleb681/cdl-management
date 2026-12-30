@@ -293,7 +293,7 @@ def render(path, m, pages):
     return out
 
 def llms(pages):
-    lines = ['# CDL Marketing', '', '> ' + ORG['description'] + ' Based in Kirksville, Missouri, working across the United States. Services: SEO, websites, Google and Facebook ads, and AI search. Month to month, no long contract. The flooring Growth Platform is $1,750 per showroom per month and includes a CRM; ad spend and a start-up fee are separate.', '', f'Contact: {PHONE}, caleb@cdl1.net. Founder: Caleb Foglesong.']
+    lines = ['# CDL Marketing', '', '> ' + ORG['description'] + ' Based in Kirksville, Missouri, working across the United States. Services: SEO, websites, Google and Facebook ads, and AI search. Month to month, no long contract. The flooring Growth Platform is $1,750 per showroom per month and includes a CRM and running ads on one platform with up to $1,500 a month in ad spend; the money for ads and a one-time start-up fee are separate. A website by itself is on promotion at $199 a month plus $500 to start, for sign-ups by March 31, 2027.', '', f'Contact: {PHONE}, caleb@cdl1.net. Founder: Caleb Foglesong.']
     for k, t in list(TRADES.items()) + [('company', dict(name='Company'))]:
         lines += ['', f'## {t["name"]}'] + [f'- [{m["title"]}]({DOMAIN}{p}): {m["description"]}' for p, m in sorted(pages.items(), key=lambda x: (x[1]['kind'] != 'hub', x[1]['kind'] != 'service', x[0])) if m['section'] == k]
     return '\n'.join(lines) + '\n'
