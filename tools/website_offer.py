@@ -1,131 +1,83 @@
-"""Shared customer-facing website offer for the unpublished owner review.
+"""Current public prices, approved by Caleb Foglesong on December 30, 2026.
 
-Commercial source: ../../research/WEBSITE-OFFER.md. Keep pricing, summaries and
-terms together so the same plan is described across the static site.
+Every price on the flooring pages comes from here. Change a number once and rebuild.
 """
 
-MONTHLY = 500
-SETUP = 1500
-SETUP_INSTALLMENT = SETUP // 2
-EXTRA_HOURLY = 125
-CONTENT_PAGES = 8
-UTILITY_PAGES = 2
-EDIT_MINUTES = 45
-REVISION_ROUNDS = 2
-PLAN_LABEL = 'Proposed standalone website plan for review'
-PLAN_NOTICE = ('The website scope, setup, care, support, timing, payment, cancellation and handover terms below are proposed for review. '
-               'They take effect only in an accepted written agreement; a request does not start service or billing.')
-PRICE = f'${MONTHLY:,}/month + ${SETUP:,} one-time setup'
-PRICE_HTML = f'${MONTHLY:,}<small> / month + ${SETUP:,} one-time setup</small>'
-SUMMARY = (f'One showroom. Up to {CONTENT_PAGES} content pages, mobile design, '
-           f'clear copy, search foundations, hosting and care. Includes {EDIT_MINUTES} '
-           'minutes of updates each month.')
-EXIT_SUMMARY = ('Month-to-month after launch. Cancel with 30 days’ notice, with a '
-                'prorated final month. Your domain and accounts stay yours; a '
-                'portable website handover is included after setup is paid.')
-SEPARATE = ('Local SEO campaigns, ongoing AI-search work, advertising management '
-            'and licensed product tools are quoted separately. Ad spend is extra.')
-PRICE_DESCRIPTION = (f'Proposed website-only plan: {PRICE}. Marketing services and media are separate. '
-                     'Review scope, care and terms before committing.')
+PLATFORM_MONTHLY = 1750
+SITE_MONTHLY = 199
+SITE_START = 500
+PROMO_END = 'March 31, 2027'
+ADDED_PLATFORM = 300
+ADS_INCLUDED = 1500
+AD_STEPS = [(1500, 0), (3000, 250), (5000, 500), (7500, 750), (10000, 1000)]
+
+PLATFORM_PRICE = f'${PLATFORM_MONTHLY:,} a month per showroom'
+SITE_PRICE = f'${SITE_MONTHLY} a month, plus ${SITE_START} to start'
+PLATFORM_PRICE_HTML = f'${PLATFORM_MONTHLY:,}<small> / month per showroom</small>'
+PLATFORM_SUMMARY = ('Google search work, your Google Business Profile, website pages, business listings, AI search, '
+                    f'ads on one platform with up to ${ADS_INCLUDED:,} a month in ad spend, a CRM and a plain monthly report.')
+PLATFORM_TERMS = ('Month to month, with no long-term contract. There is a one-time start-up fee, and it is in your written quote. '
+                  'You pay Google or Facebook directly for the ads.')
+SITE_SUMMARY = ('A ready-made design with your name, colors, words and photos. About five pages for one showroom, with hosting.')
+SITE_TERMS = (f'Sign up by {PROMO_END}, and your price is locked for 12 months from the day you sign up. No contract. '
+              'The monthly price starts when your website is live.')
+PRICE_DESCRIPTION = (f'Flooring marketing prices: the Growth Platform is ${PLATFORM_MONTHLY:,} a month per showroom. '
+                     f'Website promotion: ${SITE_MONTHLY} a month plus ${SITE_START} to start. No contract.')
 
 PLAN_FAQ = (
-    'What does the website plan include?',
-    f'Our proposed standalone website plan for review is {PRICE}. {SUMMARY} Setup includes {REVISION_ROUNDS} consolidated revision rounds. '
-    f'{EXIT_SUMMARY} {SEPARATE} <a href="/pricing/">See the full scope and terms.</a>'
+    'How much does flooring marketing cost?',
+    f'Our Growth Platform is {PLATFORM_PRICE}. That covers {PLATFORM_SUMMARY} {PLATFORM_TERMS} '
+    f'If you only need a website, we have a promotion at {SITE_PRICE}. <a href="/pricing/">See what each one includes.</a>'
 )
 
 PLAN_FAQS = [
-    ('When do I pay, and when does the monthly service start?',
-     f'Setup is ${SETUP_INSTALLMENT:,} to schedule and start the agreed work, then '
-     f'${SETUP_INSTALLMENT:,} on accepted launch readiness, before you authorize publication. '
-     'Recurring billing starts '
-     'on the approved launch date, then bills monthly on that anniversary. There is '
-     'no monthly website bill while we are building or waiting for your inputs. '
-     f'Twelve paid months plus setup total ${SETUP + 12 * MONTHLY:,}, before applicable '
-     'taxes and approved extras; that is an illustration, not a minimum commitment.'),
-    ('How long does the build take?',
-     'We agree your reserved start date before taking a start payment. Our target is '
-     'a first full draft within ten business days of complete inputs, and launch '
-     'readiness within twenty business days with prompt reviews. Please return one '
-     'consolidated list of feedback within five business days per round. Access '
-     'restrictions, missing inputs or delayed approval move the schedule. After '
-     '30 days without required inputs, we re-plan the start date in writing. '
-     'Silence is not approval, and we do not add an automatic restart fee.'),
-    ('How do edits and extra work work?',
-     f'Your monthly allowance is up to {EDIT_MINUTES} minutes of production and QA '
-     'for supplied text, photos, hours or offers on existing pages. Send one '
-     'consolidated request, with one active request at a time. Unused time does not '
-     'roll over. New pages, redesigns, features and bulk imports need a separate '
-     f'scope. Additional work is ${EXTRA_HOURLY}/hour or a written fixed quote, with '
-     'the task and maximum charge approved before work begins. No automatic '
-     'overages. Corrections to CDL-caused defects do not consume your allowance '
-     'or incur an extra fee.'),
-    ('Can I cancel, and will the price change?',
-     'After launch, service is month-to-month with no fixed multi-month commitment '
-     'and no early-termination buyout. Email caleb@cdl1.net with 30 calendar days’ '
-     'notice. The notice period starts when we receive it; we confirm the end '
-     'date and prorate any final partial month. Your agreed recurring rate stays '
-     'the same for the first twelve continuous months. Later price changes require '
-     'at least 60 days’ written notice, with the same right to cancel. Scope '
-     'changes need a new written agreement.'),
-    ('What do I own, and what happens if I leave?',
-     'You remain the domain registrant and owner/admin of your Google, analytics, '
-     'search and ad accounts. Your supplied content and assets remain yours. Once '
-     'the setup milestones are paid, you own the commissioned client-specific '
-     'copy and design deliverables and have a perpetual right to use and modify '
-     'the delivered website. CDL retains its reusable templates, libraries and '
-     'internal tools, with a perpetual license to the embedded components needed '
-     'to run and modify your site. Third-party items keep their own licenses. '
-     'One standard export is included without a buyout or export fee, within ten '
-     'business days of a handover request after payment for the setup deliverables: '
-     'public files, necessary source/build instructions, transferable media, '
-     'redirect map and DNS/service inventory, plus one hour of transition help. '
-     'New-host implementation, redesigns and replacement subscriptions are separate. '
-     'We serve the site through the paid cancellation date and keep a recovery '
-     'copy for 30 days after hosting ends. External forms and licensed tools may '
-     'need replacement on another host; an export is not a one-click transfer '
-     'of every provider.'),
-    ('What if the project stops before launch or a payment is overdue?',
-     'Before launch, we reconcile documented completed milestones, deliver paid '
-     'client-specific work and refund unearned prepaid amounts. The whole deposit '
-     'is not automatically earned on receipt, and extra work beyond the agreed '
-     'setup ceiling needs approval. If a payment becomes overdue, we give clear '
-     'notice and ten calendar days to resolve it before discretionary suspension, '
-     'explain what would be affected and retain a recovery copy. Your domain and '
-     'client-provided assets remain yours. Protective action for an active '
-     'security incident is handled separately.'),
+    ('Is there a contract?',
+     'No. It’s month to month. If we don’t do what we say, you can let us go. How it works if you want to stop is written in your quote.'),
+    ('What is the start-up fee on the Growth Platform?',
+     'It’s a one-time fee to get everything set up. The exact number is in your written quote, so you see it all before you decide.'),
+    ('Who pays for the ads?',
+     f'You pay Google or Facebook directly. We run the ads. The Growth Platform covers one platform, with up to ${ADS_INCLUDED:,} a month in ad spend.'),
+    ('Do I need a new website?',
+     'No. The Growth Platform can run on the site you have, as long as we can get into it and it works.'),
+    ('When does the website promotion end?',
+     f'Sign up by {PROMO_END}. Your price is locked for 12 months from the day you sign up. You’re not locked in to anything.'),
+    ('Can I hire you for one service?',
+     'Yes. Tell us which one, and we’ll quote it in writing.'),
+    ('What if I have more than one showroom?',
+     'The Growth Platform is priced per showroom. We’ll put together an exact number for all of them.'),
+    ('What stays mine?',
+     'Your domain, your Google accounts, your words and your photos.'),
 ]
 
 
-PLAN_FAQS = [(question, 'Under this proposed website plan: ' + answer) for question, answer in PLAN_FAQS]
+def ad_table():
+    rows = ''.join(f'<tr><td>Up to ${top:,}</td><td>{"Included" if not extra else f"${extra:,}"}</td></tr>' for top, extra in AD_STEPS)
+    return ('<div class="tbl fit"><table><tr><th>If you spend this much on ads each month</th>'
+            f'<th>Added to the ${PLATFORM_MONTHLY:,}</th></tr>{rows}'
+            f'<tr><td>Over ${AD_STEPS[-1][0]:,}</td><td>We’ll quote it</td></tr></table></div>')
+
 
 def pricing_content():
-    """Return the full visible plan scope; expandable details are added by build."""
-    return f'''<div class="callout"><span class="eyebrow">{PLAN_LABEL}</span>
-<h2>A better website for your flooring showroom.</h2>
-<p class="answer"><strong>{PRICE}</strong></p><p>{SUMMARY}</p>
-<p>{EXIT_SUMMARY}</p><p><a class="btn" href="/contact/">Discuss my website <span aria-hidden="true">→</span></a></p>
-<p>{PLAN_NOTICE}</p><p>This is a website-only proposal. Proposed switching credits need separate written approval; their setup-fee treatment is still open. <a href="/switch/">Review the two proposed transition paths.</a></p>
-<p><a href="#included">See exactly what is included ↓</a></p></div>
-<nav class="toc" aria-label="On this page"><b>Know the full scope</b><a href="#included">The build</a><a href="#care">Monthly care</a><a href="#separate">Separate costs</a><a href="#terms">Payments &amp; leaving</a></nav>
-<section id="included"><h2>What setup includes</h2>
-<ul><li><strong>One showroom, one primary domain, English content.</strong> Up to {CONTENT_PAGES} agreed content pages. For example: Home, About, Carpet, Luxury Vinyl, Hardwood, Installation, Projects and Contact. Choose the products and services in your outline before we build.</li>
-<li><strong>A useful design and clear copy.</strong> One brand direction using our responsive section system, tailored colors, type and logo, one owner interview and up to 5,000 words from approved business facts. Optimize and place up to 20 supplied, permission-cleared images.</li>
-<li><strong>Contact paths that get checked.</strong> One standard inquiry form with up to six agreed fields, spam protection and positive delivery acknowledgement, connected to one verified destination. The form can appear on several pages. Phone, email and map links are included.</li>
-<li><strong>Sound search foundations.</strong> Titles, descriptions, headings, internal links, sitemap, canonical URLs, crawl controls and factual structured business information. Image performance, keyboard use and representative accessibility checks are part of the build. These are foundations, not ongoing SEO or accessibility certification.</li>
-<li><strong>A careful changeover.</strong> Review important existing URLs and include up to 20 agreed one-to-one redirects. We assess valuable pages, co-op restrictions and migration needs before signing rather than discard useful content to fit a page limit.</li>
-<li><strong>Measurement in your accounts.</strong> Connect one client-owned analytics property and one Search Console property, creating them with your authorization if needed. Verify agreed inquiry and phone-click events where consent permits. A phone click is not an answered call, and a submission is not a qualified lead or sale.</li>
-<li><strong>Review before publication.</strong> {REVISION_ROUNDS} consolidated revision rounds, one on the design/content draft and one before launch. Correct CDL errors and missing agreed work without using a round. Check the exact build, mobile/desktop views, links, forms, redirects, export and rollback before your named approver accepts it and authorizes launch.</li>
-<li><strong>Utility pages.</strong> Up to {UTILITY_PAGES} pages formatting your supplied privacy/legal text, plus a useful 404 page, outside the content-page allowance. Legal-policy drafting is separate.</li></ul>
-<h3>What your team supplies</h3><p>Accurate showroom facts, products and offers; logo and real photography with permission to use them; brand requirements; required policy text; necessary delegated access; and one named approver. We confirm your outline, access and actual schedule before starting.</p></section>
-<section id="care"><h2>What monthly care includes</h2><ul>
-<li>Managed hosting and HTTPS, versioned copies of approved deployments and restoration of the delivered site.</li>
-<li>Availability monitoring, monthly link/form checks and a short monthly care summary.</li>
-<li>Corrections to CDL-caused defects in the delivered scope.</li>
-<li>Up to <strong>{EDIT_MINUTES} minutes of changes to existing content each month</strong>, including production and QA. Supplied text, photos, hours and offers fit this allowance. Unused time does not roll over.</li>
-</ul><p>Routine support hours are Monday–Friday, 9 a.m.–5 p.m. Central, excluding US federal holidays. We confirm your support contacts and coverage before launch. This is not 24/7 support or an uptime guarantee.</p></section>
-<section id="separate"><h2>What is quoted separately</h2><p>{SEPARATE}</p>
-<p>Also separate: manufacturer catalogs/feeds, room visualizers, sample ordering, ecommerce, payments, estimators, appointment engines, call tracking, SMS, email campaigns, customer portals, a self-service CMS, additional locations/languages, extensive content migration, photography and full redesigns.</p>
-<p>You pay domain registration/renewal and business email directly. Any licensed tool is identified with its cost, owner and cancellation/export limits before you commit. No required tool is added silently after signing, and manufacturer or co-op access is not presumed transferable.</p>
-<p>Additional work is <strong>${EXTRA_HOURLY}/hour or a written fixed quote</strong>. You approve the task and maximum charge before we begin. No automatic overage charges.</p></section>
-<section id="terms"><h2>Payments, timing and a clean handover</h2><p>{PLAN_NOTICE}</p><p>The proposed plan below explains setup, care and cancellation. Your written agreement records the exact pages, client responsibilities, milestones and approved extras.</p></section>'''
+    return f'''<nav class="toc" aria-label="On this page"><b>On this page</b><a href="#included">Growth Platform</a><a href="#separate">Ad prices</a><a href="#website">Website promotion</a><a href="#terms">Questions</a></nav>
+<section id="included"><div class="callout"><span class="eyebrow">We do the marketing for you</span><h2>Growth Platform</h2>
+<p class="answer"><strong>{PLATFORM_PRICE}</strong></p><p>{PLATFORM_TERMS}</p><p><a class="btn" href="/contact/">Talk with us <span aria-hidden="true">→</span></a></p></div>
+<h3>What you get</h3><ul>
+<li><strong>Google search.</strong> We fix what keeps your website from showing up, and make it load faster.</li>
+<li><strong>Google Business Profile.</strong> We keep it right and keep it active.</li>
+<li><strong>Website pages.</strong> We write new ones and fix the weak ones.</li>
+<li><strong>Listings.</strong> Your name, address and phone match everywhere.</li>
+<li><strong>AI search.</strong> We work on whether ChatGPT and Google mention you, and look at it every month.</li>
+<li><strong>Ads.</strong> We run one platform, Google or Facebook, with up to ${ADS_INCLUDED:,} a month in ad spend.</li>
+<li><strong>CRM.</strong> Leads, quotes and follow-up in one place.</li>
+<li><strong>A plain monthly report.</strong> What we did and what changed.</li>
+<li><strong>A second look.</strong> We check a few days after we change something, not a year later.</li></ul>
+<h3>What costs extra</h3><ul>
+<li>The one-time start-up fee, in your written quote.</li>
+<li>The money for ads, paid straight to Google or Facebook.</li>
+<li>Each added ad platform: ${ADDED_PLATFORM} a month.</li>
+<li>Ad spend over ${ADS_INCLUDED:,} a month, at the set prices below.</li>
+<li>A new website, photos, visualizers and bigger projects.</li></ul></section>
+<section id="separate"><h2>If you spend more on ads</h2><p>Set prices, so there’s nothing to figure out each month. Go by your total ad spend across every platform. Each added platform is ${ADDED_PLATFORM} more a month.</p>{ad_table()}</section>
+<section id="website"><div class="callout"><span class="eyebrow">Promotion, through {PROMO_END}</span><h2>Just need a website?</h2>
+<p class="answer"><strong>{SITE_PRICE}</strong></p><p>{SITE_SUMMARY}</p><p>{SITE_TERMS}</p><p><a class="btn" href="/contact/">Ask about a website <span aria-hidden="true">→</span></a></p></div>
+<p>It doesn’t include Google work, ads or the CRM. You can add those later. A custom design, product catalogs, room visualizers, online checkout and photography are quoted separately.</p></section>'''

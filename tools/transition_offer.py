@@ -54,8 +54,8 @@ OPEN_TERMS = [
      'When credits begin, when the website and marketing start, and how those '
      'dates relate to the existing contract end date.'),
     ('Setup fee',
-     'Whether setup is payable, reduced or credited. The proposed standalone '
-     'website plan’s setup fee is not automatically waived by either proposal.'),
+     'Whether setup is payable, reduced or credited. The website '
+     'promotion’s $500 start fee is not automatically waived by either proposal.'),
     ('Credit cap and application',
      'The maximum total credit and the CDL website-service invoices it can cover. '
      'No cash value, automatic reimbursement or payment to the old provider is offered.'),
@@ -71,7 +71,7 @@ OPEN_TERMS = [
 MARKETING_FAQ = (
     'What does no long-term marketing contract mean?',
     f'{MARKETING_SUMMARY} Month-to-month does not remove the need for an agreement '
-    'or cancel your current provider’s contract. Website-only plan terms and any '
+    'or cancel your current provider’s contract. Any '
     'approved switching credits are recorded separately. '
     '<a href="/switch/">Review the proposed switching support.</a>'
 )
@@ -80,8 +80,8 @@ MARKETING_FAQ = (
 def marketing_scope_note():
     return (f'<div class="callout"><span class="eyebrow">Month-to-month marketing</span>'
             f'<h2>{MARKETING_HEADLINE}.</h2><p>{MARKETING_SUMMARY}</p>'
-            '<p>SEO and advertising-management fees are quoted for your scope. '
-            'Advertising spend is separate and paid to the platforms.</p>'
+            '<p>The Growth Platform is $1,750 a month per showroom. It covers SEO and ads on one platform. '
+            'You pay Google or Facebook directly for the ads. <a href="/pricing/">See the prices.</a></p>'
             '<p>A new CDL website is not required. We first check whether your existing site and access support the agreed work. '
             '<a href="/services/">Choose the services you need.</a></p></div>')
 
@@ -170,9 +170,8 @@ def switch_page_body():
             '<h2>What we must agree before offering a credit.</h2>'
             f'<p><strong>{CREDIT_NOTICE}</strong> {APPROVAL_NOTICE}</p>'
             f'<ul>{terms}</ul><p>{PROVIDER_NOTICE}</p>'
-            '<p>Our <a href="/pricing/">proposed standalone website plan</a> '
-            'remains a separate proposal. Transition credits do not silently '
-            'replace its setup, payment, scope or handover terms. No ranking, '
+            '<p>Our <a href="/pricing/">website promotion</a> '
+            'is separate. Transition credits do not change its price or terms. No ranking, '
             'AI recommendation, lead count or sales result is promised.</p>'
             '<p><a class="btn" href="/contact/#switching">Discuss my switch '
             '<span aria-hidden="true">→</span></a></p></div></section>')

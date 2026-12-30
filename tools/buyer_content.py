@@ -1,5 +1,5 @@
 """Buyer guidance page bodies for the local CDL Marketing review build."""
-from website_offer import PRICE, EXIT_SUMMARY
+from website_offer import PLATFORM_PRICE, PLATFORM_TERMS, SITE_PRICE
 from transition_offer import MARKETING_SUMMARY, transition_preview
 
 
@@ -30,8 +30,8 @@ def comparison_body() -> str:
 <tbody>
 <tr><th scope="row">What am I buying?</th><td>A scoped marketing service informed by showroom operating experience.</td><td>A flooring website and technology offering with feature tiers and additional services.</td></tr>
 <tr><th scope="row">What happens to my current systems?</th><td>We can scope SEO or advertising around an existing site when access and compatibility support the work. A new CDL website is not required.</td><td>Packages list connected website tools and RLM seats. Confirm compatibility with your specific systems.</td></tr>
-<tr><th scope="row">What will I pay?</th><td>Proposed standalone website plan for review: {PRICE} for one showroom, up to eight content pages, hosting/care and 45 minutes of monthly edits. <a href="/pricing/">Review the full plan</a>. Marketing and advertising spend are separate. Proposed transition credits need separate review and approval.</td><td>The reviewed package table has no dollar rates. Request a proposal for the equivalent scope.</td></tr>
-<tr><th scope="row">Who controls the accounts, and how do I leave?</th><td>Under the proposed standalone website plan: {EXIT_SUMMARY} Month-to-month marketing has separately agreed scope, fees and notice. <a href="/pricing/#terms">Read payment and handover terms</a>.</td><td>These contract terms were not established by this public-page review. Ask for the applicable agreement.</td></tr>
+<tr><th scope="row">What will I pay?</th><td>Growth Platform: {PLATFORM_PRICE}. {PLATFORM_TERMS} Website promotion: {SITE_PRICE}, through March 31, 2027. <a href="/pricing/">See what each one includes</a>. Proposed transition credits need separate review and approval.</td><td>The reviewed package table has no dollar rates. Request a proposal for the equivalent scope.</td></tr>
+<tr><th scope="row">Who controls the accounts, and how do I leave?</th><td>Your domain, your Google accounts, your words and your photos stay yours. It is month to month, and how to stop is written in your quote. <a href="/pricing/#terms">Read the price questions</a>.</td><td>These contract terms were not established by this public-page review. Ask for the applicable agreement.</td></tr>
 </tbody></table></div>
 
 <div class="callout"><h3>Compare evidence, too</h3><p>A service list describes an offer. It does not establish your likely results. Ask each provider for relevant examples, measurement definitions and the limits of its evidence. <a href="/work-samples/">See our sample audit, page concept and report</a> to understand the approach. These are illustrative examples, separate from our showroom operating background.</p></div>

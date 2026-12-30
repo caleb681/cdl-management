@@ -15,7 +15,7 @@ SERVICE_EXAMPLES = {
 <li><strong>The check:</strong> follow that path on a phone and a desktop, then verify an authorized test inquiry reaches the agreed destination before launch.</li>
 </ul>
 <p>This example describes a design decision, not a client result or additional included pages. Product catalogs, visualizers and co-op content have their own access and licensing requirements. Review them before deciding what to replace.</p>
-<p><a href="/pricing/#included">See the proposed website scope</a> or <a href="/free-mockup/">request a homepage concept</a>.</p>
+<p><a href="/pricing/#included">See the website promotion</a> or <a href="/free-mockup/">request a homepage concept</a>.</p>
 </section>''',
     "local-seo": '''<section class="callout" id="service-example">
 <span class="eyebrow">An example to discuss</span>
@@ -35,7 +35,7 @@ SERVICE_EXAMPLES = {
 <p>Someone searching for carpet installation needs a relevant page, a clear service area and a way to discuss the project. Sending that shopper to a general homepage can leave the most useful questions unanswered.</p>
 <ul class="check-list">
 <li><strong>The work:</strong> agree on the offer and market, match the ad to a relevant page, and review campaign settings and conversion actions.</li>
-<li><strong>The reviewable output:</strong> the approved ad and destination, the separate media budget and management fee, and a definition of the inquiries the campaign is meant to produce.</li>
+<li><strong>The reviewable output:</strong> the approved ad and destination, the ad budget, and a definition of the inquiries the campaign is meant to produce.</li>
 <li><strong>The check:</strong> review spend and available inquiry evidence. Separate a phone click or directions tap from an actual conversation, estimate request or sold job.</li>
 </ul>
 <p>This is an illustrative campaign decision, not a measured result. Your team handles customer conversations; reporting can connect later outcomes only where the records support it. Landing-page work and creative production belong in the agreed scope.</p>

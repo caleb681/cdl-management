@@ -24,15 +24,18 @@ Caleb requested an illustrative edit showing him standing in a flooring showroom
 
 Source and prompt provenance live outside this public repository at `../research/conversion-upgrade/image-provenance.json` and `../research/conversion-upgrade/IMAGE-PROMPT.md`. No replacement job title is asserted. The Person schema and visible byline links use the same About identity.
 
-## Commercial draft
+## Prices
 
-The local site now presents the **proposed CDL Showroom Website plan for owner review**: **$500/month + $1,500 one-time setup**, one showroom/domain, up to eight content pages plus two client-supplied legal utility pages, two consolidated revision rounds and 45 minutes of monthly edits. Setup is $750 at start and $750 on accepted launch readiness; monthly billing begins at approved launch. Extra work requires approval at $125/hour or a written fixed quote. The plan is month-to-month after launch, with 30 days' notice, a prorated final month and a portable paid setup deliverable. Client domain/accounts stay client-controlled. Full scope and payment/ownership/export rules are in `/pricing/`; the source proposal is private at `../research/WEBSITE-OFFER.md`.
+Prices approved by Caleb on December 30, 2026 live in `tools/website_offer.py` and feed the homepage, service pages, pricing, FAQs and the comparison page. Change a number there and rebuild.
 
-Commercial text is centralized in `tools/website_offer.py` and shared by the homepage, service pages, pricing, FAQs and CDL comparison cells. All monthly-price mentions include the mandatory setup fee, including page/OG/Twitter/schema descriptions. Public copy is written as the customer experience; **the proposal has not been adopted, published or activated**. Support response-time targets remain off the public pages until primary/backup staffing is confirmed. Before customer use, verify the actual monitoring, form delivery, export/restore, staffing and reviewed agreement. Local SEO campaigns, ongoing AI-search work, ad management/media and licensed product tools are separate; CRM integration remains future work.
+- Growth Platform: $1,750 a month per showroom, plus a one-time start-up fee in the written quote. Ads on one platform with up to $1,500 a month in ad spend are included. Added platforms and larger ad budgets have set prices.
+- Website promotion: $199 a month plus $500 to start. Sign up by March 31, 2027. The price is locked for 12 months from sign-up, with no contract.
+
+After March 31, 2027, take the promotion off or set a new date.
 
 ### Proposed switching support
 
-The lead is now **No long-term marketing contract**: month-to-month SEO and advertising with scope, fees and cancellation notice agreed in writing. This does not cancel an existing provider agreement or mean that no written agreement is needed. The $500/month + $1,500 setup website-only plan remains a recommendation; it is not silently made free by the transition proposals.
+The lead is now **No long-term marketing contract**: month-to-month SEO and advertising with scope, fees and cancellation notice agreed in writing. This does not cancel an existing provider agreement or mean that no written agreement is needed. The website promotion is not made free by the transition proposals.
 
 `tools/transition_offer.py` centralizes the visible **proposed** switching cards, review steps, notices and unresolved terms. `/switch/` is a normal crawlable page linked from the shared navigation, homepage, pricing, websites and comparison. Proposed path one is monthly website-service credits through the reviewed existing website contract end when purchasing both paid CDL SEO and advertising management; its maximum period and credit cap remain open. Path two is up to three months of monthly website-service credits for website-only transitions, subject to eligibility and written approval. These are not cash buyouts, reimbursements or payment of another provider's fees. Setup treatment is open for both paths; SEO/ad-management fees and platform media are separate. No automatic credit, universal competitor term, minimum transition purchase or final cap is invented.
 
