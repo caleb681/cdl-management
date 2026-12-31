@@ -35,7 +35,7 @@ The menu for each trade is the `TRADES` list in `tools/build.py`. Colors, type a
 
 Audit requests post to `/api/intake/audit`, homepage design requests to `/api/intake`. A request counts as received only when the answer has a valid receipt. Advertising measurement stays off until the visitor allows it in the footer.
 
-`command/`, `/api/*` and `/hq/*` belong to other systems. This build does not touch them.
+`/api/*` and `/hq/*` belong to other systems. This build does not touch them. The old `/command/` app was retired in December 2026: every `/command` address now redirects to CDL HQ at `/hq/` (see `_redirects`).
 
 ## Tests
 
