@@ -7,8 +7,33 @@ document.addEventListener('click', e => {
   if (menu?.open && (!menu.contains(e.target) || e.target.closest('nav a'))) menu.open = false;
 });
 if (matchMedia('(max-width:900px)').matches) document.querySelector('.toc details')?.removeAttribute('open');
-const here = document.querySelector('.sub [aria-current]');
-if (here) here.parentElement.scrollLeft = here.offsetLeft - 40;
+/* On a phone the section menu is one button that names the page you are on. */
+const subbtn = document.querySelector('.subbtn');
+if (subbtn) {
+  const wide = matchMedia('(min-width:901px)'), more = document.querySelector('.more');
+  subbtn.hidden = false;
+  subbtn.addEventListener('click', () => subbtn.setAttribute('aria-expanded', String(subbtn.getAttribute('aria-expanded') !== 'true')));
+  if (more) {
+    const fit = () => { more.open = !wide.matches; };
+    fit(); wide.addEventListener('change', fit);
+    document.addEventListener('click', e => { if (wide.matches && more.open && !more.contains(e.target)) more.open = false; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && wide.matches) more.open = false; });
+  }
+}
+
+/* Long tables show four rows and a button. Every row stays in the page. */
+for (const table of document.querySelectorAll('[data-few] .s:not(.closer) table')) {
+  const rows = table.tBodies[0]?.rows.length || 0;
+  if (rows < 6) continue;
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'showall'; b.textContent = `Show all ${rows}`;
+  table.classList.add('cut'); table.parentElement.after(b);
+  b.addEventListener('click', () => { table.classList.remove('cut'); b.remove(); });
+}
+
+/* A link to something inside a closed row opens the row. */
+const reveal = () => { const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); const d = t && t.closest('details.fold'); if (d && !d.open) { d.open = true; t.scrollIntoView(); } };
+addEventListener('hashchange', reveal); reveal();
 
 /* The one moving picture: a floor going in. It plays once when it is on the screen and stops on the finished floor. */
 const film = document.querySelector('[data-film]');
