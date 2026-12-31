@@ -276,7 +276,7 @@ tr.us th,tr.us td{background:#ed773a26}tr.us th{padding-left:14px}
 table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}table.stack,table.stack tbody,table.stack tr,table.stack th,table.stack td,table.stack caption{display:block}
 table.stack tr{padding:16px 0;border-bottom:1px solid var(--line)}table.stack tbody th{border:0;padding:0 0 6px;font-stretch:80%;font-weight:800;font-size:1.3rem;line-height:1.15}
 table.stack td{border:0;padding:6px 0}table.stack td::before{content:attr(data-l);display:block;color:var(--muted);font-weight:600;font-size:.88rem;line-height:1.4}.s.dark table.stack td::before{color:var(--peach)}
-table.stack.two td::before{display:none}
+table.stack.two td::before{display:none}table.stack.two tr{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:14px;align-items:baseline}table.stack.two tbody th{padding:0;font-size:1.12rem}table.stack.two td{padding:0}
 tr.us th{padding-left:0}table.stack tr.us{background:#ed773a26;margin-inline:-12px;padding-inline:12px}table.stack tr.us th,table.stack tr.us td{background:none}
 .ticket header{display:block}.ticket header span{display:block;text-align:left;margin-top:6px}
 .foot .cols{grid-template-columns:1fr 1fr}.foot .cols>div{grid-column:1/-1}.foot{padding-bottom:104px}
